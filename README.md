@@ -8,7 +8,7 @@
 
 The **OhSpotted Company Change Tracking API** returns the signals found on the pages you follow, newest first: what changed, its value before and after, its importance and where to see it.
 
-- **Read What Changed on All Your Pages** — The signals found on every page of the list since each was added, newest first: the same as The Tea in the app.
+- **Read What Changed on All Your Pages** — The signals found on every page of the list since each was added, newest first: the same as The Tea in the app, your own news (keywords, quiet pages) and the new decision makers included.
 - **Read What Changed on One Page** — The signals found on one page since the account added it, newest first.
 - **Mark Everything as Seen** — Marks every signal found so far as seen, on every page of the list.
 
@@ -48,7 +48,7 @@ pip install requests        # Python
 
 ## Read What Changed on All Your Pages
 
-The signals found on every page of the list since each was added, newest first: the same as The Tea in the app.
+The signals found on every page of the list since each was added, newest first: the same as The Tea in the app, your own news (keywords, quiet pages) and the new decision makers included. For a period, with the post radars' posts and who engaged too, use GET /signals/export.
 
 `GET https://www.ohspotted.com/api/v1/signals` · **No credit** · [API reference](https://www.ohspotted.com/docs)
 
@@ -102,6 +102,7 @@ type ReadWhatChangedOnAllYourPages = {
     unread?: boolean;
   }[];
   unread_total?: number;
+  radar_unread_total?: number;
 };
 
 const headers = { Authorization: `Bearer ${process.env.OHSPOTTED_API_KEY!}`, "Content-Type": "application/json" };
@@ -139,7 +140,8 @@ Example response from the API reference, abridged.
       "unread": true
     }
   ],
-  "unread_total": 1
+  "unread_total": 1,
+  "radar_unread_total": 2
 }
 ```
 
@@ -152,7 +154,7 @@ Example response from the API reference, abridged.
 | `signals[].target_id` | string | The target it was found on |
 | `signals[].target_name` | string | That page's name; null before a read |
 | `signals[].target_url` | string | That page's canonical address |
-| `signals[].kind` | string | What changed: new_post, position_changed, headline_changed, location_changed, open_to_work_on/off, hiring_on/off, tagline_changed, description_changed, headcoun |
+| `signals[].kind` | string | What changed. new_post: A new post (after: its start; link: the post). position_changed: A new position (before and after: the positions). headline_changed: A n |
 | `signals[].importance` | integer | 1: small news. 2: worth a look. 3: the kind of change you want to hear about quickly. |
 | `signals[].before` | string | The previous value, when there is one |
 | `signals[].after` | string | The new value, or what is new (a post's start) |
@@ -160,6 +162,7 @@ Example response from the API reference, abridged.
 | `signals[].occurred_at` | string | When it happened if the page says it, else when it was noticed |
 | `signals[].unread` | boolean | Found after the account last looked at the target |
 | `unread_total` | integer | Unread signals of what is read (the page, or the whole list), whatever limit and unread leave out |
+| `radar_unread_total` | integer | Unread posts of the list's post radars (GET /radars/posts), so one call counts everything new |
 
 ## Read What Changed on One Page
 
@@ -217,6 +220,7 @@ type ReadWhatChangedOnOnePage = {
     unread?: boolean;
   }[];
   unread_total?: number;
+  radar_unread_total?: number;
 };
 
 const headers = { Authorization: `Bearer ${process.env.OHSPOTTED_API_KEY!}`, "Content-Type": "application/json" };
@@ -253,7 +257,8 @@ Example response from the API reference, abridged.
       "unread": true
     }
   ],
-  "unread_total": 1
+  "unread_total": 1,
+  "radar_unread_total": 2
 }
 ```
 
@@ -266,7 +271,7 @@ Example response from the API reference, abridged.
 | `signals[].target_id` | string | The target it was found on |
 | `signals[].target_name` | string | That page's name; null before a read |
 | `signals[].target_url` | string | That page's canonical address |
-| `signals[].kind` | string | What changed: new_post, position_changed, headline_changed, location_changed, open_to_work_on/off, hiring_on/off, tagline_changed, description_changed, headcoun |
+| `signals[].kind` | string | What changed. new_post: A new post (after: its start; link: the post). position_changed: A new position (before and after: the positions). headline_changed: A n |
 | `signals[].importance` | integer | 1: small news. 2: worth a look. 3: the kind of change you want to hear about quickly. |
 | `signals[].before` | string | The previous value, when there is one |
 | `signals[].after` | string | The new value, or what is new (a post's start) |
@@ -274,6 +279,7 @@ Example response from the API reference, abridged.
 | `signals[].occurred_at` | string | When it happened if the page says it, else when it was noticed |
 | `signals[].unread` | boolean | Found after the account last looked at the target |
 | `unread_total` | integer | Unread signals of what is read (the page, or the whole list), whatever limit and unread leave out |
+| `radar_unread_total` | integer | Unread posts of the list's post radars (GET /radars/posts), so one call counts everything new |
 
 ## Mark Everything as Seen
 
@@ -312,6 +318,7 @@ print(data)
 type MarkEverythingAsSeen = {
   seen?: boolean;
   unread_total?: number;
+  radar_unread_total?: number;
 };
 
 const headers = { Authorization: `Bearer ${process.env.OHSPOTTED_API_KEY!}`, "Content-Type": "application/json" };
@@ -330,7 +337,8 @@ Example response from the API reference, abridged.
 ```json
 {
   "seen": true,
-  "unread_total": 0
+  "unread_total": 0,
+  "radar_unread_total": 2
 }
 ```
 
@@ -340,6 +348,7 @@ Example response from the API reference, abridged.
 |---|---|---|
 | `seen` | boolean |  |
 | `unread_total` | integer |  |
+| `radar_unread_total` | integer | Unread posts of the post radars, which stay unread (POST /radars/seen) |
 
 ## Code examples in other languages
 
