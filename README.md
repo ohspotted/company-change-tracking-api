@@ -376,7 +376,7 @@ Ready-to-run examples live in [`examples/`](examples); each reads your key from 
 - **Signals you can act on** — hiring started or stopped, headcount changed, jobs opened or closed, new posts, a new tagline or description, each with the value before and after.
 - **Ranked by importance** — every signal is rated 1 (small news), 2 (worth a look) or 3 (the kind of change you want to hear about quickly).
 - **Unread tracking built in** — read only what's new with `unread=1`, then mark it as seen.
-- **The API is free to call** — credits only pay for the daily reads: 3 a day for a company page, 1 for a job post. 600 requests an hour.
+- **The API is free to call** — credits only pay for the daily reads: 3 a day for a company page, 1 for a job post. Requests are counted per month: 200 on the free plan, 5,000 with a credit pack, 50,000 on Spotter and 500,000 on Signals.
 - **Copy-paste examples** — Python and TypeScript in each README, 7 more languages in `examples/`.
 
 ## FAQ
@@ -418,6 +418,7 @@ Use OhSpotted from your own language with a typed client:
 | Node.js | [`@ohspotted/sdk`](https://www.npmjs.com/package/@ohspotted/sdk) | `npm install @ohspotted/sdk` |
 | Python | [`ohspotted`](https://pypi.org/project/ohspotted/) | `pip install ohspotted` |
 | Go | [`ohspotted-go`](https://pkg.go.dev/github.com/ohspotted/ohspotted-go) | `go get github.com/ohspotted/ohspotted-go` |
+| .NET | [`OhSpotted`](https://www.nuget.org/packages/OhSpotted) | `dotnet add package OhSpotted` |
 | Ruby | [`ohspotted`](https://rubygems.org/gems/ohspotted) | `gem install ohspotted` |
 | PHP | [`ohspotted/sdk`](https://packagist.org/packages/ohspotted/sdk) | `composer require ohspotted/sdk` |
 | Java | [`ohspotted-java`](https://github.com/ohspotted/ohspotted-java) | build from source, see its README |
